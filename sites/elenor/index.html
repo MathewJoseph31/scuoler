@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Elliewhisksit Bakery, Elenors Bakery
+    Owner: Elenor J. Thomas
+    Location: 6510 High Meadow Ct, Long Grove,
+      Illinois, USA.             
+      The Owner, Elenor J. Thomas, is a High School Student at Stevenson School, 
+      Long Grove, Illinois, 
+      and manages the bakery during her free time along with her studies with the support of
+            her parents (Nobin Thomas, Elezabeth Joseph) and her Brother (Jovan
+            J. Thomas). She is well-versed with Art, Music, Computers, and
+            Dance."
+    />
+    <title>
+      Elliewhisksit Bakery, Elenors Bakery, Owner: Elenor J. Thomas, Long Grove,
+      Illinois, USA
+    </title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #fff9f3;
+        color: #444;
+      }
+
+      header {
+        background: #7c4325;
+        color: white;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-weight: bold;
+      }
+
+      .hero {
+        height: 90vh;
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+          url("https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+      }
+
+      .hero h2 {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 22px;
+        margin-bottom: 30px;
+      }
+
+      button {
+        padding: 15px 40px;
+        background: #ffcb74;
+        border: none;
+        border-radius: 40px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      section {
+        padding: 70px 8%;
+      }
+
+      .title {
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 50px;
+        color: #7c4325;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card__image__contain {
+        width: 100%;
+        height: 260px;
+        object-fit: contain;
+      }
+
+      .card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+
+      .card h3 {
+        padding: 15px;
+      }
+
+      .card p {
+        padding: 0 15px 20px;
+      }
+
+      .banner {
+        height: 450px;
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+          url("https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=1600");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 50px;
+        font-weight: bold;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about img {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .review {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      footer {
+        background: #7c4325;
+        color: white;
+        text-align: center;
+        padding: 40px;
+        margin-top: 50px;
+      }
+
+      @media (max-width: 900px) {
+        .hero h2 {
+          font-size: 42px;
+        }
+
+        .about {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>🥖 Elliewhisksit Bakery</h1>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">Gallery</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2 class="title">Our Best Sellers</h2>
+
+      <div class="gallery">
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=800"
+          />
+          <h3>French Croissants</h3>
+          <p>Flaky buttery croissants baked fresh daily.</p>
+        </div>
+
+        <div class="card">
+          <img
+            style="width: 100%; object-fit: contain"
+            src="https://scuoler.com/uploadFiles/dev/elenorChocolate_2dcc3b22-ae87-4b9a-9669-3417b8b09de7.jpg"
+          />
+          <h3>Chocolate Cake</h3>
+          <p>Rich layers of chocolate and buttercream.</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800"
+          />
+          <h3>Artisan Bread</h3>
+          <p>Stone baked sourdough and country loaves.</p>
+        </div>
+
+        <div class="card">
+          <!--<img
+            src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?w=800"
+          />-->
+
+          <img
+            style="width: 100%; object-fit: contain"
+            src="https://scuoler.com/uploadFiles/dev/elenorCinnamon_28d00030-9a51-4028-8feb-0c367d4ad9c3.jpg"
+          />
+          <h3>Cinnamon Rolls</h3>
+          <p>Warm rolls topped with cream cheese icing.</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://scuoler.com/uploadFiles/dev/elenorMacaron_f084f4bc-5e47-43a5-90cd-817fcb1908f8.jpg"
+          />
+          <h3>Macarons</h3>
+          <p>Delicate French cookies in assorted flavors.</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800"
+          />
+          <h3>Fruit Tarts</h3>
+          <p>Fresh fruit on vanilla custard and pastry cream.</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://scuoler.com/uploadFiles/dev/elenorChocolate1_44043a7f-9ce9-40d9-87d2-2337a1e97545.jpg"
+          />
+          <h3>Tarts</h3>
+          <p>
+            Fresh Chocolate with fruits on vanilla custard and pastry cream.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero">
+      <div>
+        <h2>Fresh Bread Every Morning</h2>
+
+        <p>Artisan breads • Gourmet cakes • Handmade pastries</p>
+
+        <button>Order Online</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="about">
+        <div>
+          <h2 class="title">About Us</h2>
+
+          <p>
+            For over 10 years, Elliewhisksit Bakery has served handcrafted
+            breads and pastries made from premium ingredients. Every loaf,
+            cookie, and cake is baked from scratch each day.
+          </p>
+
+          <br />
+
+          <p>
+            Whether you're celebrating a birthday or simply enjoying breakfast,
+            our bakery is dedicated to bringing warmth and sweetness to every
+            visit.
+          </p>
+
+          <br />
+          <p>
+            The Owner, Elenor J. Thomas, is a High School Student and manages
+            the bakery during her free time along with her studies with the
+            support of her parents (Nobin Thomas, Elezabeth Joseph) and her
+            Brother (Jovan J. Thomas). She is well-versed with Art, Music,
+            Computers, and Dance.
+          </p>
+
+          <br />
+          <p>
+            <img
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=900"
+            />
+          </p>
+        </div>
+
+        <div>
+          <img
+            src="https://scuoler.com/uploadFiles/dev/elenorChocolate1_44043a7f-9ce9-40d9-87d2-2337a1e97545.jpg"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="title">What Our Customers Say</h2>
+
+      <div class="testimonials">
+        <div class="review">
+          ⭐⭐⭐⭐⭐
+          <p><br />"The best croissants I've ever had. Worth every visit!"</p>
+          <br />
+          <strong>- Mathew</strong>
+        </div>
+
+        <div class="review">
+          ⭐⭐⭐⭐⭐
+          <p><br />"Amazing custom birthday cakes and wonderful staff."</p>
+          <br />
+          <strong>- Jovan</strong>
+        </div>
+
+        <div class="review">
+          ⭐⭐⭐⭐⭐
+          <p><br />"Everything smells incredible when you walk in."</p>
+          <br />
+          <strong>- Emma</strong>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="title">Visit Us</h2>
+
+      <center>
+        <h3>📍 6510 High Meadow Ct, Long Grove, Illinois, USA</h3>
+
+        <br />
+
+        <h3>☎ (315) 802-9788</h3>
+
+        <br />
+
+        <h3>✉ elenorthomasj@gmail.com</h3>
+
+        <br />
+
+        <h3>Open Daily 6:00 AM - 7:00 PM</h3>
+      </center>
+    </section>
+
+    <!--<div class="banner">Made With Love ❤️</div>-->
+
+    <footer>
+      <h2>Elliewhisksit Bakery</h2>
+
+      <br />
+
+      <p>Fresh • Handmade • Delicious</p>
+
+      <br />
+
+      <p>© 2026 All Rights Reserved</p>
+    </footer>
+  </body>
+</html>

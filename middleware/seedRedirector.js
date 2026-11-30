@@ -9,7 +9,7 @@ exports.seedRedirect = function (req, res, next) {
     } else {
       servedFile = decodeURI(req.url).substring(1);
     }
-    res.sendFile(path.join(__basedir, "public", "seed", servedFile));
+    res.sendFile(path.join(__basedir, "sites", "seed", servedFile));
   } else {
     next();
   }

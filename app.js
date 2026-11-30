@@ -24,7 +24,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     maxAge: 24 * 60 * 60 * 1000,
-  })
+  }),
 );
 //end of session code
 
@@ -32,6 +32,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 //app.set("view engine", "ejs");
 app.use(express.static("public"));
+app.use(express.static("sites"));
 //app.use(express.static("views"));
 
 //additional
@@ -54,8 +55,8 @@ if (process.env.NODE_ENV === "production") {
         skip: (req, res) => {
           return req.url.startsWith("/static");
         },
-      }
-    )
+      },
+    ),
   );
 } else {
   app.use(morgan("dev"));

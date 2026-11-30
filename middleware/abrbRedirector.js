@@ -8,5 +8,5 @@ exports.abrbRedirect = function (req, res, next) {
   } else {
     servedFile = decodeURI(req.url).substring(1);
   }
-  res.sendFile(path.join(__basedir, "public", "abrb", servedFile));
+  res.sendFile(path.join(__basedir, "sites", "abrb", servedFile));
 };

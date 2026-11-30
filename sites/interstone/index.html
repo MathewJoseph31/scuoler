@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Interstone Stones, Tiles, & Services — Marble, Granite, Quartz</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+    <style>
+        :root {
+            --bg: #f4f5f5;
+            --surf: #fff;
+            --ink: #1b2125;
+            --mute: #5d676d;
+            --line: #d5d9db;
+            --acc: #2c5b4e;
+            --accink: #fff;
+            --dark: #1b2125;
+            --darkink: #eef0f0;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #14181b;
+                --surf: #1d2327;
+                --ink: #eef0f0;
+                --mute: #9aa4aa;
+                --line: #323a3f;
+                --acc: #6fb5a1;
+                --accink: #10201b;
+                --dark: #0d1012;
+                --darkink: #eef0f0
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #14181b;
+            --surf: #1d2327;
+            --ink: #eef0f0;
+            --mute: #9aa4aa;
+            --line: #323a3f;
+            --acc: #6fb5a1;
+            --accink: #10201b;
+            --dark: #0d1012;
+            --darkink: #eef0f0
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 17px/1.6 Figtree, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fraunces, Georgia, serif;
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--acc);
+            outline-offset: 3px
+        }
+
+        .wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+
+        header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 16px
+        }
+
+        .logo {
+            font: 600 21px Fraunces, Georgia, serif;
+            text-decoration: none
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            font-size: 15px;
+            font-weight: 500;
+            overflow-x: auto
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--mute);
+            white-space: nowrap
+        }
+
+        nav a:hover {
+            color: var(--ink)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--acc);
+            color: var(--accink);
+            padding: 13px 24px;
+            border: 0;
+            border-radius: 2px;
+            font: 600 16px Figtree, sans-serif;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink)
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            background: #222
+        }
+
+        .hero svg.bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .hero .wrap {
+            position: relative;
+            padding-top: 120px;
+            padding-bottom: 110px
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 92px);
+            max-width: 11ch;
+            letter-spacing: -.02em;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, .35)
+        }
+
+        .hero p {
+            max-width: 46ch;
+            font-size: 19px;
+            margin: 22px 0 32px;
+            text-shadow: 0 1px 14px rgba(0, 0, 0, .5)
+        }
+
+        .hero .btn.ghost {
+            color: #fff;
+            border-color: #fff;
+            margin-left: 8px
+        }
+
+        section {
+            padding: 84px 0
+        }
+
+        h2 {
+            font-size: clamp(30px, 4.5vw, 46px);
+            margin-bottom: 12px
+        }
+
+        .lead {
+            color: var(--mute);
+            max-width: 56ch;
+            margin: 0 0 36px
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px
+        }
+
+        .filters button {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            padding: 8px 18px;
+            border-radius: 99px;
+            font: 500 15px Figtree, sans-serif;
+            cursor: pointer
+        }
+
+        .filters button[aria-pressed=true] {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            background: var(--surf);
+            border: 1px solid var(--line)
+        }
+
+        .sw {
+            aspect-ratio: 4/3;
+            display: block;
+            width: 100%
+        }
+
+        .card div {
+            padding: 14px 16px 18px
+        }
+
+        .card h3 {
+            font-size: 21px
+        }
+
+        .card p {
+            margin: 4px 0 0;
+            color: var(--mute);
+            font-size: 15px
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--ink) !important;
+            margin-top: 8px !important
+        }
+
+        .svc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .svc article {
+            padding: 28px 28px 28px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .svc h3 {
+            font-size: 24px;
+            margin-bottom: 8px
+        }
+
+        .svc p {
+            color: var(--mute);
+            margin: 0
+        }
+
+        .dark {
+            background: var(--dark);
+            color: var(--darkink)
+        }
+
+        .dark .lead {
+            color: #a9b3b8
+        }
+
+        .quote {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start
+        }
+
+        .panel {
+            background: #262e33;
+            padding: 28px;
+            border-radius: 2px
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 16px 0 6px
+        }
+
+        select,
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            font: 400 16px Figtree, sans-serif;
+            background: #fff;
+            color: #1b2125
+        }
+
+        .est {
+            font: 400 44px Fraunces, Georgia, serif;
+            margin: 6px 0
+        }
+
+        .est small {
+            display: block;
+            font: 400 14px Figtree;
+            color: #a9b3b8
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px
+        }
+
+        .contact form {
+            display: grid;
+            gap: 4px
+        }
+
+        #msg {
+            margin-top: 12px;
+            color: var(--acc);
+            font-weight: 600;
+            min-height: 1.5em
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 32px 0;
+            color: var(--mute);
+            font-size: 15px
+        }
+
+        @media(max-width:760px) {
+
+            .quote,
+            .contact {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .hero .wrap {
+                padding-top: 80px;
+                padding-bottom: 70px
+            }
+
+            section {
+                padding: 60px 0
+            }
+
+            .hero .btn.ghost {
+                margin: 10px 0 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap"><a class="logo" href="#top">Interstone Tiles & Services</a>
+            <nav aria-label="Main"><a href="#stone">Stone</a><a href="#install">Installation</a><a
+                    href="#estimate">Estimate</a><a href="#contact">Contact</a></nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="hero">
+            <svg class="bg" aria-hidden="true" preserveAspectRatio="none">
+                <defs>
+                    <filter id="hv" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence type="turbulence" baseFrequency="0.004 0.009" numOctaves="5" seed="7" />
+                        <feColorMatrix values="0 0 0 0 .12  0 0 0 0 .16  0 0 0 0 .17  -5 0 0 0 1.25" />
+                    </filter>
+                    <filter id="hv2" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence type="turbulence" baseFrequency="0.012 0.02" numOctaves="4" seed="21" />
+                        <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .6  0 0 0 0 .6  -9 0 0 0 1.5" />
+                    </filter>
+                </defs>
+                <rect width="100%" height="100%" fill="#6b7478" />
+                <rect width="100%" height="100%" filter="url(#hv2)" />
+                <rect width="100%" height="100%" filter="url(#hv)" />
+            </svg>
+            <div class="wrap">
+                <h1>Stone, cut and set for your site.</h1>
+                <p>We supply marble, granite and quartz slabs and tiles, and our crews install them on residential and
+                    commercial construction projects.</p>
+                <a class="btn" href="#estimate">Get a free estimate</a><a class="btn ghost" href="#stone">Browse
+                    stone</a>
+            </div>
+        </div>
+
+        <section id="stone">
+            <div class="wrap">
+                <h2>Stone and tile in stock</h2>
+                <p class="lead">Slabs and tiles in every finish. Visit the showroom to see full slabs, or request free
+                    samples.</p>
+                <div class="filters" role="group" aria-label="Filter by material"></div>
+                <div class="grid" id="grid"></div>
+            </div>
+        </section>
+
+        <section id="install" style="padding-top:0">
+            <div class="wrap">
+                <h2>Installation on your construction site</h2>
+                <p class="lead">One company from delivery to final polish, so tile and stone arrive on schedule and are
+                    set right the first time.</p>
+                <div class="svc">
+                    <article>
+                        <h3>Site measure</h3>
+                        <p>We measure on site, mark layouts and flag substrate problems before ordering.</p>
+                    </article>
+                    <article>
+                        <h3>Delivery to the floor</h3>
+                        <p>Material is staged where your crew needs it, with breakage covered.</p>
+                    </article>
+                    <article>
+                        <h3>Tile and slab setting</h3>
+                        <p>Floors, walls, showers, countertops and facades set by our own installers.</p>
+                    </article>
+                    <article>
+                        <h3>Sealing and finishing</h3>
+                        <p>Grouting, sealing, polishing and a walkthrough with you before handover.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="estimate" class="dark">
+            <div class="wrap quote">
+                <div>
+                    <h2>Estimate your project</h2>
+                    <p class="lead">Choose a material and area for a rough budget. Final pricing comes after a site
+                        visit.</p>
+                </div>
+                <div class="panel">
+                    <label for="qs">Stone</label><select id="qs"></select>
+                    <label for="qa">Area (square feet)</label><input id="qa" type="number" min="1" value="400"
+                        inputmode="numeric">
+                    <label for="qi">Service</label><select id="qi">
+                        <option value="0">Supply only</option>
+                        <option value="1" selected>Supply and install</option>
+                    </select>
+                    <p class="est" id="out" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap contact">
+                <div>
+                    <h2>Tell us about your project</h2>
+                    <p class="lead">Send plans or a few details and we will reply within one business day.</p>
+                    <p><strong>Showroom</strong><br>745 W 18th St, Building 4, Hialeah, Miami, Florida, USA<br>Mon–Fri,
+                        8.30am–5pm</p>
+                    <p><strong>Phone</strong><br>(000) 000-0000<br><strong>Email</strong><br>usoffice@interstoneltd.com
+                    </p>
+                </div>
+                <form id="f" novalidate>
+                    <label for="n">Name</label><input id="n" autocomplete="name" required>
+                    <label for="e">Email or phone</label><input id="e" required>
+                    <label for="m">Project details</label><textarea id="m" rows="4"
+                        placeholder="Material, area, site location, timeline"></textarea>
+                    <div style="margin-top:14px"><button class="btn" type="submit">Request a quote</button></div>
+                    <div id="msg" role="status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">© Interstone Stones, Tiles & Services. Marble, granite and quartz supply and installation.
+        </div>
+    </footer>
+
+    <script>
+        const S = [
+            { n: "Carrara White", t: "Marble", b: "#e9eaea", v: "#8a9094", k: "vein", p: 14, d: "Soft grey veining, polished or honed" },
+            { n: "Nero Marquina", t: "Marble", b: "#1a1b1c", v: "#e8e8e6", k: "vein", p: 22, d: "Black ground with sharp white veins" },
+            { n: "Calacatta Gold", t: "Marble", b: "#f2efe9", v: "#b08d57", k: "vein", p: 38, d: "Bold gold and grey veins on white" },
+            { n: "Black Galaxy", t: "Granite", b: "#16181a", v: "#b8864a", k: "fleck", p: 12, d: "Gold flecks, durable for kitchens" },
+            { n: "Kashmir White", t: "Granite", b: "#d8d4cd", v: "#5b4a42", k: "fleck", p: 11, d: "Light grain with garnet specks" },
+            { n: "Absolute Black", t: "Granite", b: "#1d1f20", v: "#4a5054", k: "fleck", p: 10, d: "Uniform and dense, for heavy use" },
+            { n: "Pure White Quartz", t: "Quartz", b: "#f1f2f2", v: "#c3c8cb", k: "quartz", p: 9, d: "Engineered, non-porous, low upkeep" },
+            { n: "Concrete Grey Quartz", t: "Quartz", b: "#8f9496", v: "#5d6366", k: "quartz", p: 10, d: "Matte industrial look" },
+            { n: "Veined Quartz", t: "Quartz", b: "#ecedee", v: "#7b8388", k: "vein", p: 13, d: "Marble look without sealing" }];
+        const M = {
+            vein: (c) => `<filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".008 .02" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 ${c[0]} 0 0 0 0 ${c[1]} 0 0 0 0 ${c[2]} -6 0 0 0 1.3"/></filter>`,
+            fleck: (c) => `<filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 ${c[0]} 0 0 0 0 ${c[1]} 0 0 0 0 ${c[2]} 9 0 0 0 -5.2"/></filter>`,
+            quartz: (c) => `<filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5"/><feColorMatrix values="0 0 0 0 ${c[0]} 0 0 0 0 ${c[1]} 0 0 0 0 ${c[2]} 5 0 0 0 -2.2"/></filter>`
+        };
+        const rgb = h => [1, 3, 5].map(i => (parseInt(h.substr(i, 2), 16) / 255).toFixed(2));
+        function sw(s) { const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><defs>${M[s.k](rgb(s.v))}</defs><rect width="400" height="300" fill="${s.b}"/><rect width="400" height="300" filter="url(#f)"/></svg>`; return "data:image/svg+xml," + encodeURIComponent(svg) }
+        const grid = document.getElementById('grid'), fl = document.querySelector('.filters'); let cur = "All";
+        function draw() { grid.innerHTML = S.filter(s => cur == "All" || s.t == cur).map(s => `<div class="card"><img class="sw" src="${sw(s)}" alt="${s.n} ${s.t.toLowerCase()} sample"><div><h3>${s.n}</h3><p>${s.t}. ${s.d}</p><p class="price">From $${s.p} / sq ft</p></div></div>`).join('') }
+        ["All", "Marble", "Granite", "Quartz"].forEach(t => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', t == cur); b.onclick = () => { cur = t; fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x == b)); draw() }; fl.appendChild(b) });
+        draw();
+        const qs = document.getElementById('qs'), qa = document.getElementById('qa'), qi = document.getElementById('qi'), out = document.getElementById('out');
+        S.forEach((s, i) => qs.add(new Option(`${s.n} (${s.t})`, i)));
+        const INST = 11;
+        function calc() { const a = Math.max(0, +qa.value || 0), s = S[qs.value], tot = a * (s.p + INST * (+qi.value)); const f = x => "$" + Math.round(x).toLocaleString("en-US"); out.innerHTML = `${f(tot * .9)} – ${f(tot * 1.15)}<small>Rough range for ${a.toLocaleString("en-US")} sq ft${qi.value == 1 ? " installed" : ", supply only"}</small>` }
+        [qs, qa, qi].forEach(e => e.addEventListener('input', calc)); calc();
+        document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const m = document.getElementById('msg'); if (!document.getElementById('n').value.trim() || !document.getElementById('e').value.trim()) { m.textContent = "Enter your name and an email or phone number."; return } m.textContent = "Thanks. We will reply within one business day."; e.target.reset() });
+    </script>
+</body>
+
+</html>

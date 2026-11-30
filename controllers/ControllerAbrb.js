@@ -6,6 +6,8 @@ const utils = require("../utils/Utils");
 let { setCorsHeadersForAllIPs } = utils;
 
 exports.sendAbrbJsFile = function (req, res, next) {
+  let hostOrigin = req.body.horigin;
+  //console.log("hostOrigin", hostOrigin);
   let jsFilePath = path.join(
     __basedir,
     constants.PUBLIC_DIRECTORY,
@@ -23,6 +25,9 @@ exports.sendAbrbJsFile = function (req, res, next) {
 };
 
 exports.sendAbrbJsChunkFile = function (req, res, next) {
+  let hostOrigin = req.body.horigin;
+  //console.log("hostOrigin", hostOrigin);
+
   let jsFilePath = path.join(
     __basedir,
     constants.PUBLIC_DIRECTORY,
@@ -40,6 +45,9 @@ exports.sendAbrbJsChunkFile = function (req, res, next) {
 };
 
 exports.sendAbrbCssFile = function (req, res, next) {
+  let hostOrigin = req.body.horigin;
+  //console.log("hostOrigin", hostOrigin);
+
   let cssFilePath = path.join(
     __basedir,
     constants.PUBLIC_DIRECTORY,

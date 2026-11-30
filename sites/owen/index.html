@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owen Cuffe — Construction Superintendent</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;1,400&family=Barlow+Condensed:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  </link>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0d0d0b;
+      --concrete: #1e1e1a;
+      --concrete-mid: #2d2d28;
+      --concrete-light: #3f3f38;
+      --yellow: #f5c400;
+      --yellow-dim: #c49d00;
+      --white: #f0ede6;
+      --muted: #7a7972;
+      --border: rgba(240, 237, 230, 0.08);
+      --border-yellow: rgba(245, 196, 0, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Barlow", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* NAV */
+    nav {
+      z-index: 200;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 20px 3rem;
+      background: rgba(13, 13, 11, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 3;
+    }
+
+    .nav-right {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+    }
+
+    .nav-right-hire {
+      display: inline-block;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.6rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-right-hire:hover {
+      background: var(--yellow-dim);
+    }
+
+
+    .nav-logo {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    .nav-left-menu .onlyMobileMenuIcon {
+      display: none;
+    }
+
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      /*display: grid;
+          grid-template-columns: 1fr 1fr;*/
+      display: flex;
+      justify-content: space-evenly;
+      padding-top: 64px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 5rem 3.5rem 5rem 4rem;
+      position: relative;
+      z-index: 2;
+      background: var(--black);
+    }
+
+    .hero-left::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -1px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom,
+          transparent,
+          var(--yellow),
+          transparent);
+    }
+
+    .hero-right {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.45) saturate(0.6);
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, var(--black) 0%, transparent 30%),
+        linear-gradient(to top, rgba(13, 13, 11, 0.7) 0%, transparent 50%);
+    }
+
+    .hero-right-stats {
+      position: absolute;
+      bottom: 3rem;
+      right: 2.5rem;
+      left: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-yellow);
+      border: 1px solid var(--border-yellow);
+      z-index: 2;
+    }
+
+    .hero-stat {
+      padding: 1.25rem 1.5rem;
+      background: rgba(13, 13, 11, 0.75);
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.2rem;
+      color: var(--yellow);
+      line-height: 1;
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(240, 237, 230, 0.45);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .hero-tag {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+      }
+    }
+
+    .hero-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(4rem, 8vw, 8.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+
+    .hero-name span {
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .hero-divider-line {
+      width: 140px;
+      height: 2px;
+      background: var(--yellow);
+    }
+
+    .hero-subtitle {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-hero {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.9rem 2.5rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-hero:hover {
+      background: var(--yellow-dim);
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .ticker-sep {
+      color: rgba(13, 13, 11, 0.3);
+      padding: 0;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* SECTION EYEBROW */
+    .section-eyebrow {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 1.5rem;
+      height: 2px;
+      background: var(--yellow);
+      display: block;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 7rem 4rem;
+      position: relative;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .section-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+    }
+
+    .services-intro {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 50ch;
+      align-self: end;
+    }
+
+    /* IMAGE STRIP between header and grid */
+    .services-img-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+      height: 260px;
+    }
+
+    .strip-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.55) saturate(0.5);
+      transition: filter 0.4s;
+    }
+
+    .strip-img:hover {
+      filter: brightness(0.7) saturate(0.7);
+    }
+
+    .strip-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .strip-img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(to top, rgba(13, 13, 11, 0.9), transparent);
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--concrete);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover {
+      background: var(--concrete-mid);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-num {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 3.5rem;
+      color: rgba(245, 196, 0, 0.1);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover .service-num {
+      color: rgba(245, 196, 0, 0.25);
+    }
+
+    .service-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* EXPERIENCE */
+    .experience {
+      padding: 7rem 4rem;
+      background: var(--concrete);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 6rem;
+    }
+
+    .exp-sidebar-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 0.92;
+      position: sticky;
+      top: 5rem;
+    }
+
+    .exp-sidebar-heading em {
+      color: var(--yellow);
+      font-style: normal;
+      display: block;
+    }
+
+    /* Photo below sidebar heading */
+    .exp-sidebar-photo {
+      position: sticky;
+      top: calc(5rem + 180px);
+      margin-top: 2rem;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .exp-sidebar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6) saturate(0.5) sepia(0.2);
+      display: block;
+    }
+
+    .exp-sidebar-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--border-yellow);
+      pointer-events: none;
+    }
+
+    .exp-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .exp-entry {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2.5rem;
+    }
+
+    .exp-entry:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-period {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding-top: 0.4rem;
+    }
+
+    .exp-role {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-co {
+      font-size: 0.88rem;
+      color: var(--yellow);
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-desc {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exp-tag {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-yellow);
+      color: var(--yellow);
+      padding: 0.3rem 0.75rem;
+    }
+
+    /* PHOTO BANNER between experience entries */
+    .exp-photo-banner {
+      grid-column: 1 / -1;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      margin: 1rem 0;
+    }
+
+    .exp-photo-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.4) saturate(0.4);
+      display: block;
+    }
+
+    .exp-photo-banner-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.06em;
+      color: rgba(240, 237, 230, 0.7);
+    }
+
+    .exp-photo-banner-text span {
+      color: var(--yellow);
+    }
+
+    /* METRICS */
+    .metrics {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-block {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-block:last-child {
+      border-right: none;
+    }
+
+    .metric-num {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .metric-label {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    .metric-desc {
+      font-size: 0.8rem;
+      color: rgba(122, 121, 114, 0.6);
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* CERTS */
+    .certs {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .certs-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 0.92;
+      margin-top: 2rem;
+    }
+
+    .certs-heading em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .certs-sub {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 40ch;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .cert-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-badge {
+      width: 40px;
+      height: 40px;
+      background: var(--concrete-mid);
+      border: 1px solid var(--border-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 0.85rem;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+    }
+
+    .cert-info {
+      flex: 1;
+    }
+
+    .cert-name {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .cert-yr {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      padding-top: 0.15rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      position: relative;
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      background: var(--yellow);
+      clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .contact-left {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-heading {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-sub {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 44ch;
+      margin-bottom: 3rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-row-type {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 70px;
+    }
+
+    .contact-row-val {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+
+    .contact-row:hover .contact-row-val {
+      color: var(--yellow);
+    }
+
+    .contact-right {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .contact-cta-box {
+      background: var(--black);
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(13, 13, 11, 0.3);
+    }
+
+    .contact-cta-box h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-cta-box p {
+      font-size: 0.82rem;
+      color: rgba(13, 13, 11, 0.6);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .cta-big {
+      display: block;
+      width: 100%;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 1.2rem;
+      text-decoration: none;
+      text-align: center;
+      border: 2px solid var(--black);
+      transition:
+        background 0.2s,
+        color 0.2s;
+    }
+
+    .cta-big:hover {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(13, 13, 11, 0.1);
+      color: rgba(13, 13, 11, 0.55);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .avail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2ecc71;
+      animation: pulse 2s infinite;
+    }
+
+    footer {
+      background: var(--concrete);
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-tag {
+      animation: fadeUp 0.6s ease both 0.1s;
+    }
+
+    .hero-name {
+      animation: fadeUp 0.65s ease both 0.2s;
+    }
+
+    .hero-divider {
+      animation: fadeUp 0.65s ease both 0.3s;
+    }
+
+    .hero-desc {
+      animation: fadeUp 0.65s ease both 0.38s;
+    }
+
+    .btn-hero {
+      animation: fadeUp 0.65s ease both 0.46s;
+    }
+
+    /*/////// MOBILE //////*/
+
+    @media screen and (max-width: 480px) {
+
+      nav {
+        padding-left: 5px;
+        padding-right: 5px;
+        flex-direction: column;
+      }
+
+      .nav-left {
+        width: 95%;
+        margin-bottom: 20px;
+      }
+
+      .nav-right {
+        justify-content: flex-start;
+        width: 95%;
+      }
+
+
+      .nav-left-menu .onlyMobileMenuIcon {
+        display: block;
+      }
+
+
+      .nav-left-menu .fa-bars {
+        font-size: 30px;
+      }
+
+      .nav-left-menu .nav-links {
+        display: none;
+      }
+
+      .nav-left-menu .nav-links.responsive {
+        display: block !important;
+        position: absolute;
+        background-color: #2d2d28;
+        right: 5px;
+      }
+
+      .nav-left-menu .nav-links.responsive li {
+        padding: 5px 2px;
+        margin: 2px 2px;
+      }
+
+      .nav-left-menu .nav-links.responsive li a {
+        font-size: 15px;
+      }
+
+      .nav-left-menu .nav-links.responsive li a:hover {
+        cursor: pointer;
+        background-color: var(--yellow);
+        transform: scale(1.005);
+      }
+
+      .hero {
+        flex-direction: column;
+      }
+
+      .services-header {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .services-img-strip {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .exp-layout {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .exp-entry {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .exp-photo-banner-text {
+        flex-direction: column;
+        padding: 1rem 1rem;
+        font-size: 2rem;
+        letter-spacing: 0.06em;
+
+
+      }
+
+
+      .metrics {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .certs {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      /*.contact {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 1rem 1rem;
+      }*/
+
+      .contact::before {
+        width: 10%;
+        clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+        z-index: 0;
+      }
+
+      .contact-right {
+        display: none;
+      }
+    }
+  </style>
+  <script type="text/javascript">
+    function hamburgerClicked() {
+      console.log('clicked');
+      var x = document.getElementById("nav-links")
+      // var x = document.getElementById("myTopnav");
+      if (x.className === "nav-links") {
+        x.className += " responsive";
+      } else {
+        x.className = "nav-links";
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <nav>
+    <section class="nav-left">
+      <section>
+        <a href="#" class="nav-logo">Owen Cuffe</a>
+      </section>
+      <section class="nav-left-menu">
+        <div class="onlyMobileMenuIcon">
+          <a href="javascript:void(0);" class="icon" onclick="hamburgerClicked()"> <i class="fa fa-bars"></i>
+          </a>
+        </div>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#metrics">By the Numbers</a></li>
+          <li><a href="#certs">Credentials</a></li>
+          <li>
+          </li>
+        </ul>
+      </section>
+    </section>
+    <section class="nav-right">
+      <a href="#contact" class="nav-right-hire">Contact Now</a>
+    </section>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="dot"></span>Construction Superintendent —
+        Miami, FL
+      </div>
+      <h1 class="hero-name">Owen<br /><span>Cuffe</span></h1>
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <span class="hero-subtitle">20 Years. Zero Shortcuts.</span>
+      </div>
+      <p class="hero-desc">
+        Commanding construction sites from ground-up. Expert in
+        heavy equipment tracking, JIT supply staging, multi-trade
+        coordination, and site-safety leadership on projects exceeding $500M.
+        I run the job site: the schedule, the subs, the safety plan, and the daily decisions that keep a project moving.
+        22 years in the field, from ground-up commercial to occupied renovations, delivering on time and with clean
+        closeouts.
+      </p>
+      <a href="#contact" class="btn-hero">Get in Touch</a>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80"
+        alt="Construction warehouse interior with steel beams" />
+      <div class="hero-img-overlay"></div>
+      <div class="hero-right-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">$500M+</span>
+          <span class="hero-stat-label">Project value</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">1.2M</span>
+          <span class="hero-stat-label">Sq. ft. ops</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">0</span>
+          <span class="hero-stat-label">OSHA recordables (4 yr)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Construction Materials Management</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">JIT Site Delivery Coordination</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Heavy Equipment Logistics</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Multi-Trade Scheduling</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">OSHA 30 Certified</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Bluebeam / Procore / Sage 300/ Autodesk Build</span><span
+        class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Construction Materials Management</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">JIT Site Delivery Coordination</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Heavy Equipment Logistics</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">Multi-Trade Scheduling</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">OSHA 30 Certified</span><span class="ticker-item ticker-sep">◆</span>
+      <span class="ticker-item">ERP / Procore / Sage 300</span><span class="ticker-item ticker-sep">◆</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-header">
+      <div>
+        <div class="section-eyebrow">Core Capabilities</div>
+        <h2 class="section-heading">Built for<br />the build site.</h2>
+      </div>
+      <p class="services-intro">
+        Construction isn't standard engineering — it's dynamic,
+        deadline-driven, and unforgiving. I bring 20 years of earned instincts
+        to every material flow challenge.
+      </p>
+    </div>
+
+    <!-- IMAGE STRIP -->
+    <div class="services-img-strip">
+      <div class="strip-img-wrap">
+        <img class="strip-img" src="https://images.unsplash.com/photo-1590496793929-36417d3117de?w=1200&q=80"
+          alt="Warehouse with stacked steel materials and shelving" />
+        <div class="strip-img-label">Warehouse & Laydown Operations</div>
+      </div>
+      <div class="strip-img-wrap">
+        <img class="strip-img" src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=600&q=80"
+          alt="Construction site logistics and material staging" />
+        <div class="strip-img-label">Site Staging & Delivery</div>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Material Staging & JIT Delivery</div>
+        <p class="service-desc">
+          Precise scheduling of concrete, steel, MEP, and finish materials to
+          align with project phase milestones — zero idle time, zero site
+          clutter.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Heavy Equipment Tracking</div>
+        <p class="service-desc">
+          Full lifecycle management of cranes, forklifts, compactors, and
+          specialty rigs. Maintenance schedules, operator certifications, and
+          deployment logs.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Receiving & QC Inspection</div>
+        <p class="service-desc">
+          Rigorous incoming inspection against spec sheets and submittal
+          packages. Damaged goods documentation, RFIs, and supplier
+          non-conformance reporting.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-title">Safety & Compliance</div>
+        <p class="service-desc">
+          Site-specific safety plans, hazmat segregation, fall protection
+          protocols, and coordination with OSHA and general contractor safety
+          officers.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-title">Workforce Supervision</div>
+        <p class="service-desc">
+          Daily management of receiving crews, forklift operators, laydown
+          yard teams, and storeroom personnel across day and evening shifts.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-title">Technology & Reporting</div>
+        <p class="service-desc">
+          Procore, Sage 300 CRE, and custom ERP integrations for real-time
+          material status, cost coding, and GC reporting package generation.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <div class="service-title">Laydown Yard Management</div>
+        <p class="service-desc">
+          Strategic outdoor and indoor laydown planning for large-format
+          materials — structural steel, precast, ductwork — organized for
+          crane and forklift access.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <div class="service-title">Vendor & Sub Coordination</div>
+        <p class="service-desc">
+          Single point of contact for all delivery scheduling with subs,
+          fabricators, and suppliers. Dispute resolution and lien waiver
+          tracking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="exp-layout">
+      <div>
+        <div class="section-eyebrow">Career Record</div>
+        <h2 class="exp-sidebar-heading">20 Years.<br /><em>On Site.</em></h2>
+        <div class="exp-sidebar-photo" style="position: relative">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=80"
+            alt="Warehouse operations and materials management" />
+        </div>
+      </div>
+      <div class="exp-entries">
+        <!-- PHOTO BANNER -->
+        <div class="exp-photo-banner">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80"
+            alt="Large construction warehouse interior" />
+          <div class="exp-photo-banner-text">
+            "The floor doesn't lie —
+            <span>results are built, not reported."</span>
+          </div>
+        </div>
+        <div class="exp-entry">
+          <div class="exp-period">2019 — Present</div>
+          <div>
+            <div class="exp-role">Lead Construction Superintendent</div>
+            <div class="exp-co">Hodgen Construction llc — Pompano Beach, FL</div>
+            <p class="exp-desc">
+              Lead superintendent across a portfolio of high-rise mixed-use
+              and infrastructure projects in South Florida. Manage 1.2M sq.
+              ft. of combined site and laydown capacity. Coordinate
+              deliveries for 40+ active subcontractors on a $120M tower
+              project.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">High-rise</span><span class="exp-tag">Multi-sub coordination</span><span
+                class="exp-tag">Procore</span><span class="exp-tag">JIT staging</span>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="exp-entry">
+          <div class="exp-period">2013 — 2019</div>
+          <div>
+            <div class="exp-role">Construction Superintendent</div>
+            <div class="exp-co">
+              Sunstate Builders Inc. — Fort Lauderdale, FL
+            </div>
+            <p class="exp-desc">
+              Oversaw materials operations for a $90M regional hospital
+              expansion — 3M bricks, 1,400 tons of structural steel, and 22
+              miles of MEP rough-in. Developed the company's first
+              standardized building SOP manual adopted across 6 offices.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">Healthcare construction</span><span class="exp-tag">SOP development</span><span
+                class="exp-tag">Sage 300</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-entry">
+          <div class="exp-period">2008 — 2013</div>
+          <div>
+            <div class="exp-role">Construction Superintendent</div>
+            <div class="exp-co">Gulf Coast GC Partners — Doral, FL</div>
+            <p class="exp-desc">
+              Supervised receiving, laydown, and equipment dispatch for
+              commercial shell construction projects averaging $40M.
+              Introduced RFID-based tool tracking that cut tool losses by 62%.
+              Subcontractor coordination and buyout support.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">RFID tracking</span><span class="exp-tag">Equipment dispatch</span><span
+                class="exp-tag">Commercial shell</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-entry">
+          <div class="exp-period">2004 — 2008</div>
+          <div>
+            <div class="exp-role">Construction Supervisor</div>
+            <div class="exp-co">DeLuca General Contractors — Miami, FL</div>
+            <p class="exp-desc">
+              Started on the dock. Promoted to lead within 14 months.
+              Responsible for all inbound material verification, PO matching,
+              and forwarding to site teams on a $60M hotel project.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">Hospitality construction</span><span class="exp-tag">PO matching</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="metrics" id="metrics">
+    <div class="metric-block">
+      <span class="metric-num">$500M+</span><span class="metric-label">Total project value</span>
+      <p class="metric-desc">
+        Combined value of construction projects where materials were managed
+        under direct supervision.
+      </p>
+    </div>
+    <div class="metric-block">
+      <span class="metric-num">40+</span><span class="metric-label">Subs coordinated simultaneously</span>
+      <p class="metric-desc">
+        Peak concurrent subcontractor deliveries managed without scheduling
+        conflicts or site access issues.
+      </p>
+    </div>
+    <div class="metric-block">
+      <span class="metric-num">62%</span><span class="metric-label">Tool loss reduction</span>
+      <p class="metric-desc">
+        Achieved through RFID tracking program implementation at Gulf Coast GC
+        Partners.
+      </p>
+    </div>
+    <div class="metric-block">
+      <span class="metric-num">0</span><span class="metric-label">OSHA recordables (4 years)</span>
+      <p class="metric-desc">
+        Four consecutive years of zero lost-time incidents across a workforce
+        of 200+ on active construction sites.
+      </p>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section class="certs" id="certs">
+    <div>
+      <div class="section-eyebrow">Credentials</div>
+      <h2 class="certs-heading">Certified.<br /><em>Proven.</em></h2>
+      <p class="certs-sub">
+        Every certification reflects a real operational standard — not a
+        checkbox. Ongoing professional development keeps compliance and
+        leadership skills sharp.
+      </p>
+    </div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-badge">OSH</div>
+        <div class="cert-info">
+          <div class="cert-name">OSHA 30-Hour Construction</div>
+          <div class="cert-issuer">
+            Occupational Safety and Health Administration
+          </div>
+        </div>
+        <div class="cert-yr">2024</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">PIT</div>
+        <div class="cert-info">
+          <div class="cert-name">Powered Industrial Truck Trainer</div>
+          <div class="cert-issuer">National Safety Council</div>
+        </div>
+        <div class="cert-yr">2023</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">RIG</div>
+        <div class="cert-info">
+          <div class="cert-name">Rigging & Signal Person Certification</div>
+          <div class="cert-issuer">
+            NCCER — National Center for Construction Education
+          </div>
+        </div>
+        <div class="cert-yr">2022</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">HAZ</div>
+        <div class="cert-info">
+          <div class="cert-name">
+            Hazardous Materials Handler — Construction
+          </div>
+          <div class="cert-issuer">DOT / PHMSA</div>
+        </div>
+        <div class="cert-yr">2021</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">LSS</div>
+        <div class="cert-info">
+          <div class="cert-name">Lean Six Sigma — Green Belt</div>
+          <div class="cert-issuer">ASQ — American Society for Quality</div>
+        </div>
+        <div class="cert-yr">2020</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">PRO</div>
+        <div class="cert-info">
+          <div class="cert-name">Procore Certified Project Manager</div>
+          <div class="cert-issuer">Procore Technologies</div>
+        </div>
+        <div class="cert-yr">2019</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-left">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h2 class="contact-heading">Let's build<br />something right.</h2>
+      <p class="contact-sub">
+        Available for consulting on commercial, industrial, and
+        infrastructure projects. Based in Miami — willing to travel or
+        relocate for the right project.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:owencuffe@hodgen.com" class="contact-row"><span class="contact-row-type">Email</span><span
+            class="contact-row-val">owencuffe@hodgen.com</span></a>
+        <a href="tel:+19548658036" class="contact-row"><span class="contact-row-type">Phone</span><span
+            class="contact-row-val">+1 (954) 865-8036</span></a>
+        <a href="#" class="contact-row"><span class="contact-row-type">LinkedIn</span><span
+            class="contact-row-val">linkedin.com/in/owencuffe</span></a>
+        <a href="#" class="contact-row"><span class="contact-row-type">Location</span><span
+            class="contact-row-val">Miami, FL — Open to relocation</span></a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-cta-box">
+        <div class="avail-pill">
+          <span class="avail-dot"></span>Available Now
+        </div>
+        <h3>Ready to Run<br />Your Site</h3>
+        <p>
+          Send a project brief or call directly. Response within 24 hours
+          guaranteed.
+        </p>
+        <a href="mailto:owencuffe@hodgen.com" class="cta-big">Send Project Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">Owen Cuffe</span>
+    <span class="footer-copy">Construction Superintendent — Miami, FL — © 2026</span>
+  </footer>
+</body>
+
+</html>

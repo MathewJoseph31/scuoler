@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shawn Dosh — Construction Superintendent</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --black: #0e0d0b;
+        --steel: #1c1b18;
+        --iron: #2e2c27;
+        --rust: #b84c1e;
+        --rust-light: #d96030;
+        --amber: #e8a832;
+        --concrete: #8a897f;
+        --chalk: #f0ede6;
+        --white: #fafaf8;
+        --text: #1c1b18;
+        --muted: #6b6960;
+        --border: #d4d0c6;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Barlow", sans-serif;
+        font-weight: 400;
+        background: var(--white);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4vw;
+        height: 60px;
+        border-bottom: 2px solid var(--rust);
+      }
+
+      .nav-logo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--white);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .nav-logo span {
+        color: var(--rust);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--concrete);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--white);
+      }
+
+      /* HERO */
+      .hero {
+        margin-top: 60px;
+        background: var(--black);
+        min-height: calc(100vh - 60px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(184, 76, 30, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(184, 76, 30, 0.06) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 80px 4vw 80px 6vw;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(184, 76, 30, 0.15);
+        border: 1px solid rgba(184, 76, 30, 0.4);
+        color: var(--rust-light);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 2px;
+        margin-bottom: 28px;
+        width: fit-content;
+      }
+
+      .hero-badge::before {
+        content: "";
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--rust);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(52px, 7vw, 96px);
+        line-height: 0.92;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin-bottom: 12px;
+      }
+
+      .hero-name .accent {
+        color: var(--rust);
+      }
+
+      .hero-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: clamp(16px, 2.2vw, 26px);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 32px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+        color: var(--concrete);
+        max-width: 420px;
+        line-height: 1.7;
+        margin-bottom: 48px;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--rust);
+        color: var(--white);
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 2px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: var(--rust-light);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--concrete);
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border: 1px solid rgba(138, 137, 127, 0.4);
+        border-radius: 2px;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--concrete);
+        color: var(--white);
+      }
+
+      .hero-right {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-photo-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+      }
+
+      .hero-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        filter: grayscale(20%) contrast(1.05);
+      }
+
+      .hero-photo-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, var(--black) 0%, transparent 30%),
+          linear-gradient(0deg, var(--black) 0%, transparent 20%);
+      }
+
+      .hero-stats {
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        z-index: 10;
+      }
+
+      .stat-box {
+        background: rgba(14, 13, 11, 0.85);
+        border: 1px solid rgba(184, 76, 30, 0.3);
+        padding: 18px 22px;
+        backdrop-filter: blur(8px);
+      }
+
+      .stat-number {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 36px;
+        color: var(--white);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+
+      .stat-number span {
+        color: var(--rust);
+      }
+
+      .stat-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--concrete);
+      }
+
+      /* TAPE ELEMENT */
+      .tape {
+        background: var(--amber);
+        color: var(--black);
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        padding: 12px 0;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .tape-inner {
+        display: inline-flex;
+        animation: scroll 25s linear infinite;
+      }
+
+      .tape-item {
+        padding: 0 40px;
+      }
+      .tape-sep {
+        color: var(--rust);
+        opacity: 0.7;
+      }
+
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 100px 6vw;
+      }
+
+      .section-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .section-label::after {
+        content: "";
+        display: block;
+        height: 1px;
+        width: 40px;
+        background: var(--rust);
+        opacity: 0.5;
+      }
+
+      .section-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(36px, 5vw, 68px);
+        text-transform: uppercase;
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+        color: var(--black);
+        margin-bottom: 20px;
+      }
+
+      /* EXPERTISE */
+      #expertise {
+        background: var(--chalk);
+      }
+
+      .expertise-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2px;
+        margin-top: 60px;
+      }
+
+      .expertise-card {
+        background: var(--white);
+        padding: 36px 32px;
+        border-top: 3px solid transparent;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        cursor: default;
+      }
+
+      .expertise-card:hover {
+        border-top-color: var(--rust);
+        transform: translateY(-3px);
+      }
+
+      .card-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(184, 76, 30, 0.1);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .card-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--rust);
+        fill: none;
+        stroke-width: 2;
+      }
+
+      .card-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--black);
+        margin-bottom: 12px;
+      }
+
+      .card-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      /* PROJECTS */
+      #projects {
+        background: var(--black);
+        padding: 100px 0;
+      }
+
+      #projects .inner {
+        padding: 0 6vw;
+      }
+
+      #projects .section-title {
+        color: var(--white);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 3px;
+        margin-top: 60px;
+      }
+
+      .project-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .project-card.large {
+        grid-column: span 7;
+        min-height: 480px;
+      }
+      .project-card.tall {
+        grid-column: span 5;
+        min-height: 480px;
+      }
+      .project-card.wide {
+        grid-column: span 4;
+        min-height: 280px;
+      }
+      .project-card.mid {
+        grid-column: span 4;
+        min-height: 280px;
+      }
+      .project-card.side {
+        grid-column: span 4;
+        min-height: 280px;
+      }
+
+      .project-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(30%) brightness(0.75);
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      .project-card:hover .project-img {
+        transform: scale(1.04);
+        filter: grayscale(0%) brightness(0.85);
+      }
+
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(14, 13, 11, 0.9) 0%,
+          transparent 60%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 28px;
+        transition: background 0.3s;
+      }
+
+      .project-card:hover .project-overlay {
+        background: linear-gradient(
+          0deg,
+          rgba(14, 13, 11, 0.95) 0%,
+          rgba(14, 13, 11, 0.3) 60%
+        );
+      }
+
+      .project-tag {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rust-light);
+        margin-bottom: 8px;
+      }
+
+      .project-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--white);
+        margin-bottom: 6px;
+      }
+
+      .project-meta {
+        font-size: 13px;
+        color: var(--concrete);
+      }
+
+      /* TIMELINE / EXPERIENCE */
+      #experience {
+        background: var(--white);
+      }
+
+      .timeline {
+        margin-top: 64px;
+        position: relative;
+        padding-left: 48px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: var(--border);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 52px;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -54px;
+        top: 8px;
+        width: 14px;
+        height: 14px;
+        background: var(--rust);
+        border: 3px solid var(--white);
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--rust);
+      }
+
+      .tl-period {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 6px;
+      }
+
+      .tl-role {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--black);
+        margin-bottom: 4px;
+      }
+
+      .tl-company {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .tl-desc {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 580px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      .tl-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 4px 10px;
+        border-radius: 2px;
+      }
+
+      /* CERTIFICATIONS */
+      #certs {
+        background: var(--iron);
+        padding: 80px 6vw;
+      }
+
+      #certs .section-title {
+        color: var(--white);
+      }
+
+      .certs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2px;
+        margin-top: 52px;
+      }
+
+      .cert-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: background 0.2s;
+      }
+
+      .cert-card:hover {
+        background: rgba(184, 76, 30, 0.1);
+      }
+
+      .cert-icon {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: var(--rust);
+        line-height: 1;
+      }
+
+      .cert-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--white);
+      }
+
+      .cert-issuer {
+        font-size: 12px;
+        color: var(--concrete);
+      }
+
+      /* CONTACT */
+      #contact {
+        background: var(--chalk);
+      }
+
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-top: 60px;
+        align-items: start;
+      }
+
+      .contact-info p {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 36px;
+        max-width: 400px;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 14px;
+      }
+
+      .contact-row-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rust);
+        min-width: 80px;
+      }
+
+      .contact-row-val {
+        color: var(--text);
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-group label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 12px 14px;
+        font-family: "Barlow", sans-serif;
+        font-size: 14px;
+        color: var(--text);
+        outline: none;
+        transition: border-color 0.2s;
+        resize: vertical;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--rust);
+      }
+
+      .form-group textarea {
+        min-height: 120px;
+      }
+
+      .submit-btn {
+        align-self: flex-start;
+        background: var(--black);
+        color: var(--white);
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 14px 36px;
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .submit-btn:hover {
+        background: var(--rust);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--black);
+        padding: 32px 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 2px solid var(--rust);
+      }
+
+      .footer-logo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--white);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .footer-logo span {
+        color: var(--rust);
+      }
+
+      footer p {
+        font-size: 12px;
+        color: var(--concrete);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-right {
+          display: none;
+        }
+        .hero-left {
+          padding: 60px 6vw;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .project-card.large,
+        .project-card.tall,
+        .project-card.wide,
+        .project-card.mid,
+        .project-card.side {
+          grid-column: span 2;
+        }
+        .contact-layout {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .project-card {
+          grid-column: span 1 !important;
+          min-height: 280px !important;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .hero-stats {
+          display: none;
+        }
+        section {
+          padding: 72px 5vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">Shawn<span>.</span>Dosh</a>
+      <ul class="nav-links">
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certs">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-left">
+        <div class="hero-badge">Available for new projects — 2026</div>
+        <h1 class="hero-name">Shawn<br /><span class="accent"></span>Dosh</h1>
+        <p class="hero-title">Construction Superintendent</p>
+        <p class="hero-desc">
+          20+ years building commercial, industrial, and mixed-use projects from
+          the ground up. I coordinate crews, keep schedules tight, and deliver
+          on budget — no excuses.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-primary">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            View Projects
+          </a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-photo-frame">
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80"
+            alt="Construction site"
+          />
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-number">22<span>+</span></div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">$1.4<span>B</span></div>
+              <div class="stat-label">Project Value</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">84</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Safety Violations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAPE -->
+    <div class="tape">
+      <div class="tape-inner">
+        <span class="tape-item">Commercial Construction</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Site Supervision</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Schedule Management</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Safety Compliance</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Subcontractor Coordination</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Budget Control</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Quality Assurance</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">OSHA Certified</span
+        ><span class="tape-sep">///</span>
+        <!-- repeat for seamless loop -->
+        <span class="tape-item">Commercial Construction</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Site Supervision</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Schedule Management</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Safety Compliance</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Subcontractor Coordination</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Budget Control</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">Quality Assurance</span
+        ><span class="tape-sep">///</span>
+        <span class="tape-item">OSHA Certified</span
+        ><span class="tape-sep">///</span>
+      </div>
+    </div>
+
+    <!-- EXPERTISE -->
+    <section id="expertise">
+      <div class="section-label">What I Do</div>
+      <h2 class="section-title">Core<br />Expertise</h2>
+      <div class="expertise-grid">
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 21h18M3 7h18M3 14h18M5 3l2 4M17 3l2 4M8 14v4M12 14v4M16 14v4"
+              />
+            </svg>
+          </div>
+          <h3 class="card-title">Site Management</h3>
+          <p class="card-desc">
+            Full-time on-site presence overseeing day-to-day operations,
+            coordinating trades, and enforcing project standards from
+            mobilization to final punch list.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <h3 class="card-title">Schedule Control</h3>
+          <p class="card-desc">
+            Developing and maintaining critical path schedules using MS Project
+            and Primavera P6. Identifying float, managing look-aheads, and
+            keeping every phase on track.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="card-title">Crew Coordination</h3>
+          <p class="card-desc">
+            Managing 50–200 workers across multiple trades simultaneously. Clear
+            communication, daily toolbox talks, and accountability at every
+            level.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3 class="card-title">Safety & OSHA</h3>
+          <p class="card-desc">
+            Zero-tolerance safety culture. OSHA 30-hour certified with a
+            spotless record. Daily site inspections, JHA reviews, and
+            incident-free project delivery.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <h3 class="card-title">Cost Management</h3>
+          <p class="card-desc">
+            Tracking field costs against budgets, processing change orders,
+            managing material procurement, and flagging variances before they
+            become problems.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <h3 class="card-title">Documentation</h3>
+          <p class="card-desc">
+            Meticulous daily reports, RFI logs, submittals, and as-built
+            documentation. Proficient in Procore, Bluebeam, and AutoCAD for
+            field verification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="inner">
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title">Project<br />Portfolio</h2>
+      </div>
+      <div style="padding: 0 6vw">
+        <div class="projects-grid">
+          <div class="project-card large">
+            <img
+              class="project-img"
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80"
+              alt="Office Tower"
+            />
+            <div class="project-overlay">
+              <div class="project-tag">Commercial — 2023</div>
+              <div class="project-name">Meridian Tower — Phase II</div>
+              <div class="project-meta">
+                38-story mixed-use high-rise · $340M · Miami, FL
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card tall">
+            <img
+              class="project-img"
+              src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80"
+              alt="Industrial"
+            />
+            <div class="project-overlay">
+              <div class="project-tag">Industrial — 2022</div>
+              <div class="project-name">Lakefront Distribution Hub</div>
+              <div class="project-meta">
+                1.2M sq ft warehouse complex · $185M · Fort Lauderdale, FL
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card wide">
+            <img
+              class="project-img"
+              src="https://images.unsplash.com/photo-1580041065738-e72023775cdc?w=700&q=80"
+              alt="Hospital"
+            />
+            <div class="project-overlay">
+              <div class="project-tag">Healthcare — 2021</div>
+              <div class="project-name">Northside Medical Center</div>
+              <div class="project-meta">
+                Expansion wing · $220M · Pompano, FL
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card mid">
+            <img
+              class="project-img"
+              src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=700&q=80"
+              alt="Residential"
+            />
+            <div class="project-overlay">
+              <div class="project-tag">Residential — 2020</div>
+              <div class="project-name">Lakeview Commons</div>
+              <div class="project-meta">
+                420-unit multifamily · $95M · Miami, FL
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card side">
+            <img
+              class="project-img"
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80"
+              alt="Infrastructure"
+            />
+            <div class="project-overlay">
+              <div class="project-tag">Infrastructure — 2019</div>
+              <div class="project-name">Route 41 Bridge Reconstruction</div>
+              <div class="project-meta">
+                Highway interchange · $78M · Miami, FL
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Career History</div>
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-period">2018 — Present</div>
+          <div class="tl-role">Senior Construction Superintendent</div>
+          <div class="tl-company">Atlantic Pacific Companies · Miami, FL</div>
+          <p class="tl-desc">
+            Lead superintendent on projects exceeding $100M. Oversee all field
+            operations including subcontractor management, schedule adherence,
+            quality control, and owner relations for high-rise and commercial
+            work in the greater Miami metro.
+          </p>
+          <div class="tl-tags">
+            <span class="tag">High-Rise</span>
+            <span class="tag">Commercial</span>
+            <span class="tag">Procore</span>
+            <span class="tag">Primavera P6</span>
+            <span class="tag">50+ Trades</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-period">2012 — 2018</div>
+          <div class="tl-role">Construction Superintendent</div>
+          <div class="tl-company">Midwest Build Group · Pompano, FL</div>
+          <p class="tl-desc">
+            Managed healthcare, education, and light industrial projects ranging
+            from $20M to $120M. Developed strong expertise in phased
+            construction within occupied facilities and accelerated schedules.
+          </p>
+          <div class="tl-tags">
+            <span class="tag">Healthcare</span>
+            <span class="tag">Education</span>
+            <span class="tag">Industrial</span>
+            <span class="tag">Bluebeam</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-period">2005 — 2012</div>
+          <div class="tl-role">Assistant Superintendent</div>
+          <div class="tl-company">
+            Turner Construction Company · Fort Lauderdale, FL
+          </div>
+          <p class="tl-desc">
+            Supported senior superintendent on large-scale commercial and
+            infrastructure projects. Led daily crew coordination, material
+            deliveries, and subcontractor scheduling for ground-up construction.
+          </p>
+          <div class="tl-tags">
+            <span class="tag">Turner Construction</span>
+            <span class="tag">Ground-Up</span>
+            <span class="tag">Infrastructure</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-period">2002 — 2005</div>
+          <div class="tl-role">Journeyman Carpenter / Foreman</div>
+          <div class="tl-company">
+            United Brotherhood of Carpenters, Local 10 · Fort Lauderdale, FL
+          </div>
+          <p class="tl-desc">
+            Built foundational trade skills in rough framing, concrete formwork,
+            and finish carpentry before transitioning into supervisory roles.
+          </p>
+          <div class="tl-tags">
+            <span class="tag">UBC Local 10</span>
+            <span class="tag">Framing</span>
+            <span class="tag">Formwork</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs">
+      <div class="section-label">Credentials</div>
+      <h2 class="section-title">Certifications</h2>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-icon">OSHA</div>
+          <div class="cert-name">OSHA 30-Hour Construction</div>
+          <div class="cert-issuer">U.S. Dept. of Labor · 2023 Renewal</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">PMP</div>
+          <div class="cert-name">Project Management Professional</div>
+          <div class="cert-issuer">Project Management Institute · 2021</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">LEED</div>
+          <div class="cert-name">LEED Green Associate</div>
+          <div class="cert-issuer">U.S. Green Building Council · 2020</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">ACI</div>
+          <div class="cert-name">ACI Concrete Field Testing</div>
+          <div class="cert-issuer">American Concrete Institute · 2022</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">CPR</div>
+          <div class="cert-name">First Aid / CPR / AED</div>
+          <div class="cert-issuer">American Red Cross · 2024</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">CRIS</div>
+          <div class="cert-name">Construction Risk Insurance Specialist</div>
+          <div class="cert-issuer">IRMI · 2019</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Let's Work Together</div>
+      <h2 class="section-title">Get in<br />Touch</h2>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <p>
+            Currently accepting superintendent roles for commercial, industrial,
+            and multifamily projects in the greater Miami, Fort Lauderdale, and
+            Pompano markets. Relocation considered for the right project.
+          </p>
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-row-label">Phone</span>
+              <span class="contact-row-val">(954) 815-7818</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row-label">Email</span>
+              <span class="contact-row-val">shawn.dosh@apcompanies.com</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row-label">Location</span>
+              <span class="contact-row-val">Miami, FL — Will Travel</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row-label">LinkedIn</span>
+              <span class="contact-row-val">linkedin.com/in/sdosh</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="ABC Construction" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="john@company.com" />
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select>
+              <option value="">Select project type</option>
+              <option>Commercial / Office</option>
+              <option>Industrial / Warehouse</option>
+              <option>Healthcare / Medical</option>
+              <option>Multifamily / Residential</option>
+              <option>Infrastructure / Civil</option>
+              <option>Education</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea
+              placeholder="Tell me about the project — size, timeline, location..."
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            Send Message
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">Shawn<span>.</span>Dosh</div>
+      <p>© 2026 Shawn Dosh — Construction Superintendent</p>
+    </footer>
+
+    <script>
+      function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector(".submit-btn");
+        btn.textContent = "Message Sent ✓";
+        btn.style.background = "#3B6D11";
+        btn.style.gap = "0";
+        setTimeout(() => {
+          btn.innerHTML =
+            'Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+          btn.style.background = "";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
