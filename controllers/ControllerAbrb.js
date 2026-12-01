@@ -10,7 +10,7 @@ exports.sendAbrbJsFile = function (req, res, next) {
   //console.log("hostOrigin", hostOrigin);
   let jsFilePath = path.join(
     __basedir,
-    constants.PUBLIC_DIRECTORY,
+    constants.SITES_DIRECTORY,
     "abrb/js/main.js",
   );
   setCorsHeadersForAllIPs(req, res);
@@ -30,7 +30,7 @@ exports.sendAbrbJsChunkFile = function (req, res, next) {
 
   let jsFilePath = path.join(
     __basedir,
-    constants.PUBLIC_DIRECTORY,
+    constants.SITES_DIRECTORY,
     "abrb/js/main.chunk.js",
   );
   setCorsHeadersForAllIPs(req, res);
@@ -50,7 +50,7 @@ exports.sendAbrbCssFile = function (req, res, next) {
 
   let cssFilePath = path.join(
     __basedir,
-    constants.PUBLIC_DIRECTORY,
+    constants.SITES_DIRECTORY,
     "abrb/css/main.css",
   );
   setCorsHeadersForAllIPs(req, res);

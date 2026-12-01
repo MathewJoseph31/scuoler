@@ -9,6 +9,10 @@ const { setCorsHeaders } = utils;
 const apiRouter = require("./routes/api");
 const constants = require("./Constants");
 const seedRedirector = require("./middleware/seedRedirector");
+/**
+ * Not used currently, but can be used for abrb domain specific routing
+ * const abrbRedirector = require("./middleware/abrbRedirector");
+ */
 
 //const chatRouter = require("./routes/chat");
 
